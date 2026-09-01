@@ -2,8 +2,8 @@
 
 Landing page utama brand. Halaman publik pertama yang dilihat orang.
 
-> Profil brand, gaya bahasa, dan preferensi visual ada di `AGENTS.md` root
-> (`Vibe Code/AGENTS.md`) — berlaku juga di sini, ga perlu diulang.
+> Untuk pekerjaan user-facing yang menyentuh brand, baca `../BRAND.md` dulu.
+> Aturan universal berlaku dari `../AGENTS.md`.
 
 ## Fakta repo
 - Folder lokal: `homepage/` — **beda dari nama repo**, disengaja.
