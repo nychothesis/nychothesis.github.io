@@ -6,10 +6,9 @@
 <title>Anima Dashboard - Privacy Policy</title>
 
 <!-- ============ UTILITY PAGE, BUKAN KONTEN BRAND ============
-     Privacy Policy buat app "Anima Dashboard" di TikTok Developer Portal,
-     syarat wajib form App details biar bisa Save (lihat ~/Documents/Vibe
-     Code/anima). Sama alasannya kayak anima-tos/index.html: tool internal
-     satu pengguna, isinya jujur soal itu, sesingkat mungkin.
+     Privacy Policy buat app "Anima Dashboard" di portal OAuth provider.
+     Tool internal satu pengguna, isinya jujur soal data yang dibaca,
+     sesingkat mungkin.
 
      Sengaja noindex + ga ditaut dari manapun di situs. Nol CSS/font brand
      karena ini bukan halaman yang dilihat audiens.
@@ -17,31 +16,33 @@
 </head>
 <body style="font-family:monospace; background:#111; color:#eee; padding:40px; line-height:1.6; max-width:640px;">
   <h1>Privacy Policy - Anima Dashboard</h1>
-  <p>Last updated: August 25, 2026</p>
+  <p>Last updated: September 28, 2026</p>
 
   <p>Anima Dashboard is a private, single-user internal tool. The only
   person who uses it, and the only person whose data it reads, is its
   owner (Nicholas Kristianus).</p>
 
-  <p><strong>What data is read.</strong> Through TikTok's Login Kit and the
-  scopes user.info.basic, user.info.profile, user.info.stats, and
-  video.list, the app reads the owner's own TikTok display name, avatar,
-  profile links, follower/following/likes/video counts, and the owner's
-  own public videos (title, cover image, view/like/comment/share counts).</p>
+  <p><strong>What data is read.</strong> Anima uses read-only connections to
+  the owner's own Google Calendar, Google Tasks, Gmail, YouTube, Instagram,
+  TikTok, Wallet, and Buffer accounts. Depending on the connection, this may
+  include calendar events, tasks, email messages and metadata, channel and
+  content analytics, social profile and post metrics, financial records, and
+  publishing-account metadata. TikTok access uses the scopes
+  user.info.basic, user.info.profile, user.info.stats, and video.list.</p>
 
-  <p><strong>How it's used.</strong> This data is shown only to the owner,
-  on a dashboard that runs on the owner's own computer, to help him see his
-  own content performance in one place.</p>
+  <p><strong>How it's used.</strong> This data is shown only to the owner on
+  a dashboard that runs on the owner's own computer, to help him see his
+  schedule, tasks, messages, finances, and content performance in one place.</p>
 
-  <p><strong>What is not done with it.</strong> Data is never sold, shared,
-  or transmitted to any third party. The app never posts, publishes, or
-  changes anything on TikTok. Access tokens and the data pulled through
-  them are stored locally on the owner's own machine and are not
-  accessible to anyone else.</p>
+  <p><strong>What is not done with it.</strong> Data is never sold or shared
+  with third parties. The connected integrations are read-only: Anima does
+  not post, publish, send messages, or change data on the owner's behalf.
+  Access tokens and data pulled through them are stored locally on the
+  owner's own machine and are not accessible to anyone else.</p>
 
-  <p><strong>Retention and deletion.</strong> The owner can revoke this
-  app's access at any time from TikTok's account settings, which
-  immediately stops any further data access.</p>
+  <p><strong>Retention and deletion.</strong> The owner can revoke Anima's
+  access at any time from the relevant provider's account settings, which
+  immediately stops further access through that connection.</p>
 
   <p>Contact: nicho.kp@gmail.com</p>
 </body>
