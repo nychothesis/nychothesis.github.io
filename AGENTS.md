@@ -72,3 +72,7 @@ nambah bukti dan foto.
 - Motif kubus dipakai sebagai cap air di kanan hero, dimatikan di tablet ke bawah.
 - Kalau ganti judul/deskripsi, cek juga tag `og:` dan `twitter:` di `<head>`
   biar preview link ga ketinggalan.
+
+## Rahasia Cowo (8 Des 2026)
+- `rahasia-cowo/bikin-cowo-betah/` = LP jualan Rahasia Cowo (https://nychothesis.com/rahasia-cowo/bikin-cowo-betah/), dipindah dari repo `love-not-luck` biar alamatnya tanpa /love-not-luck/. `rahasia-cowo/index.html` redirect ke situ.
+- CSS, font, dan foto presenter diambil dari repo love-not-luck lewat path absolut `/love-not-luck/...`. Konteks, urutan section, dan aturan sinkron PPT: `../love-not-luck-lp/AGENTS.md` bagian "Offer Rahasia Cowo".
