@@ -376,5 +376,25 @@
       <a class="btn-primary hero-jump" href="https://nychothesis.orderhero.id/form/bikin-cowo-betah">Pre-order sekarang</a>
     </section>
   </main>
+  <script>
+    // Mode OTO: dipakai abis daftar webinar (?source=oto). Diskon mati sendiri setelah 16 Des 2026 23.59 WIB.
+    (function () {
+      if (new URLSearchParams(location.search).get('source') !== 'oto') return;
+      var live = Date.now() < Date.parse('2026-12-17T00:00:00+07:00');
+      var thanks = 'https://nychothesis.com/love-not-luck/webinar/thanks.html';
+      var bar = document.querySelector('.oto-bar');
+      bar.innerHTML = '<p>Pendaftaran webinar kamu berhasil \u2705' + (live ? ' Harga khusus pendaftar:' : '') + '</p>' +
+        (live ? '<strong>DISKON 30% SAMPAI 16 DES</strong>' : '') +
+        '<p style="margin-top:10px"><a href="' + thanks + '" style="color:inherit;text-decoration:underline">Nanti dulu, aku gabung grup webinar \u2192</a></p>';
+      if (!live) return;
+      var now = document.querySelector('.pricebox .now');
+      now.textContent = 'Rp277.900';
+      now.insertAdjacentHTML('afterend', '<p class="small"><strong>Diskon pendaftar webinar 30% dari Rp397.000.</strong><br>Kode BETAHOTO kepasang otomatis di checkout, berlaku sampai 16 Des.</p>');
+      document.querySelectorAll('a[href*="/form/bikin-cowo-betah"]').forEach(function (a) {
+        a.href = 'https://nychothesis.orderhero.id/form/bikin-cowo-betah?kupon=BETAHOTO';
+        a.insertAdjacentHTML('afterend', '<p style="text-align:center;margin:10px 0 0"><a href="' + thanks + '" style="color:inherit;text-decoration:underline">Nanti dulu, aku gabung grup webinar</a></p>');
+      });
+    }());
+  </script>
 </body>
 </html>
