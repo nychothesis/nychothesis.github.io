@@ -183,6 +183,14 @@
     .lnl-poster #hero-title { position: relative; margin-top: 4px; padding-top: 16px; }
     .lnl-poster #hero-title::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1px; background: linear-gradient(90deg, rgba(224,200,143,.7), rgba(224,200,143,0)); }
     .lnl-poster .ml { font-style: italic; }
+    .oto-skip { display: block; width: fit-content; max-width: 100%; box-sizing: border-box; margin: 14px auto 22px; padding: 14px 22px; border: 1px solid rgba(224,200,143,.55); border-radius: 12px; background: rgba(255,255,255,.04); text-align: center; font-size: .875rem; font-weight: 600; line-height: 1.5; color: var(--text); text-decoration: none; }
+    .oto-skip:hover { background: rgba(224,200,143,.12); border-color: var(--gold-soft); }
+    .oto-skip:focus-visible, .voucher-code:focus-visible { outline: 2px solid var(--gold-soft); outline-offset: 3px; }
+    .voucher { margin: 14px auto 6px; }
+    .voucher-label { font-size: .95rem; color: var(--text); margin: 0 0 8px; }
+    .voucher-code { display: inline-flex; align-items: center; gap: 14px; margin-bottom: 8px; padding: 10px 12px 10px 20px; border: 2px dashed var(--gold-soft); border-radius: 12px; background: rgba(224,200,143,.1); color: var(--gold-soft); font: inherit; cursor: pointer; }
+    .voucher-text { font-size: clamp(1.15rem, 5.2vw, 1.6rem); font-weight: 900; letter-spacing: .1em; }
+    .voucher-copy { padding: 6px 12px; border-radius: 8px; background: var(--gold-soft); color: #1f0809; font-size: .82rem; font-weight: 700; }
   </style>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-FFND4PK6SC"></script>
   <script>
@@ -377,22 +385,41 @@
     </section>
   </main>
   <script>
-    // Mode OTO: dipakai abis daftar webinar (?source=oto). Diskon mati sendiri setelah 16 Des 2026 23.59 WIB.
+    // Mode OTO: dipakai abis daftar webinar (?source=oto). Polanya ikut OTO lama (Love, Not Luck).
+    // Kode sengaja acak biar ga diafal; mati sendiri setelah 16 Des 2026 23.59 WIB (setting di OrderHero).
     (function () {
       if (new URLSearchParams(location.search).get('source') !== 'oto') return;
+      var CODE = 'GPJGCP35';
       var live = Date.now() < Date.parse('2026-12-17T00:00:00+07:00');
       var thanks = 'https://nychothesis.com/love-not-luck/webinar/thanks.html';
+      var skip = '<a class="oto-skip" href="' + thanks + '">Nanti dulu, aku ikut webinar gratisnya dulu</a>';
       var bar = document.querySelector('.oto-bar');
-      bar.innerHTML = '<p>Pendaftaran webinar kamu berhasil \u2705' + (live ? ' Harga khusus pendaftar:' : '') + '</p>' +
-        (live ? '<strong>DISKON 30% SAMPAI 16 DES</strong>' : '') +
-        '<p style="margin-top:10px"><a href="' + thanks + '" style="color:inherit;text-decoration:underline">Nanti dulu, aku gabung grup webinar \u2192</a></p>';
-      if (!live) return;
+      if (!live) {
+        bar.innerHTML = '<p>Pendaftaran webinar kamu berhasil \u2705</p>';
+        document.querySelector('.hero-jump').insertAdjacentHTML('afterend', skip);
+        return;
+      }
+      bar.innerHTML = '<p>Sebelum masuk grup webinar, aku punya</p><strong>PENAWARAN EXCLUSIVE UNTUK KALI INI AJA!</strong>';
+      document.querySelector('.hero-jump').insertAdjacentHTML('afterend', skip);
       var now = document.querySelector('.pricebox .now');
+      document.querySelector('.pricebox .now-label').textContent = 'Harga pendaftar webinar (diskon 30%), cukup:';
       now.textContent = 'Rp277.900';
-      now.insertAdjacentHTML('afterend', '<p class="small"><strong>Diskon pendaftar webinar 30% dari Rp397.000.</strong><br>Kode BETAHOTO kepasang otomatis di checkout, berlaku sampai 16 Des.</p>');
+      now.insertAdjacentHTML('afterend', '<div class="voucher"><p class="voucher-label">Pakai kode voucher ini pas checkout:</p>' +
+        '<button type="button" class="voucher-code" aria-label="Salin kode voucher ' + CODE + '"><span class="voucher-text">' + CODE + '</span><span class="voucher-copy">Salin</span></button>' +
+        '<p class="small">Penawaran khusus untuk kali ini aja.</p></div>');
       document.querySelectorAll('a[href*="/form/bikin-cowo-betah"]').forEach(function (a) {
-        a.href = 'https://nychothesis.orderhero.id/form/bikin-cowo-betah?kupon=BETAHOTO';
-        a.insertAdjacentHTML('afterend', '<p style="text-align:center;margin:10px 0 0"><a href="' + thanks + '" style="color:inherit;text-decoration:underline">Nanti dulu, aku gabung grup webinar</a></p>');
+        a.href = 'https://nychothesis.orderhero.id/form/bikin-cowo-betah?kupon=' + CODE;
+        a.insertAdjacentHTML('afterend', skip);
+      });
+      document.querySelector('.voucher-code').addEventListener('click', function () {
+        var label = this.querySelector('.voucher-copy');
+        function done() { label.textContent = 'Tersalin \u2713'; setTimeout(function () { label.textContent = 'Salin'; }, 2000); }
+        function fallback() {
+          var ta = document.createElement('textarea'); ta.value = CODE; document.body.appendChild(ta);
+          ta.select(); try { if (document.execCommand('copy')) done(); } catch (_) {} ta.remove();
+        }
+        if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(CODE).then(done, fallback);
+        else fallback();
       });
     }());
   </script>
