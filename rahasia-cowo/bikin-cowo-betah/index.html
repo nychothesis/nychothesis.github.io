@@ -386,11 +386,11 @@
   </main>
   <script>
     // Mode OTO: dipakai abis daftar webinar (?source=oto). Polanya ikut OTO lama (Love, Not Luck).
-    // Kode sengaja acak biar ga diafal; mati sendiri setelah 18 Des 2026 23.59 WIB (setting di OrderHero).
+    // Kode sengaja acak biar ga diafal; mati sendiri setelah 31 Jan 2027 23.59 WIB (setting di OrderHero).
     (function () {
       if (new URLSearchParams(location.search).get('source') !== 'oto') return;
       var CODE = 'GPJGCP35';
-      var live = Date.now() < Date.parse('2026-12-19T00:00:00+07:00');
+      var live = Date.now() < Date.parse('2027-02-01T00:00:00+07:00');
       var thanks = 'https://nychothesis.com/love-not-luck/webinar/thanks.html';
       var skip = '<a class="oto-skip" href="' + thanks + '">Nanti dulu, aku ikut webinar gratisnya dulu</a>';
       var bar = document.querySelector('.oto-bar');
